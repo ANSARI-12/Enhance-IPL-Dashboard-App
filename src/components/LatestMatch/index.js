@@ -1,4 +1,4 @@
-// // Write your code here
+// Write your code here
 import './index.css'
 
 const LatestMatch = props => {
@@ -28,8 +28,8 @@ const LatestMatch = props => {
           </div>
           <img
             src={competingTeamLogo}
-            alt={`latest match ${competingTeam}`}
             className="latest-match-team-logo"
+            alt={`latest match ${competingTeam}`}
           />
         </div>
         <hr className="separator" />

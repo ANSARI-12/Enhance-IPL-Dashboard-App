@@ -1,51 +1,50 @@
 import {Component} from 'react'
 import Loader from 'react-loader-spinner'
-
 import TeamCard from '../TeamCard'
-
 import './index.css'
 
 const teamsApiUrl = 'https://apis.ccbp.in/ipl'
 
 class Home extends Component {
-  state = {isLoading: true, teamsData: []}
+  state = {
+    isLoading: true,
+    teamsData: [],
+  }
 
   componentDidMount() {
     this.getTeams()
   }
 
   getTeams = async () => {
-    try {
-      const response = await fetch(teamsApiUrl)
-      const fetchData = await response.json()
-      const formattedData = fetchData.teams.map(team => ({
-        name: team.name,
-        id: team.id,
-        teamImageUrl: team.team_image_url,
-      }))
-      this.setState({teamsData: formattedData, isLoading: false})
-    } catch (error) {
-      console.error('Error:', error)
-      this.setState({isLoading: false})
-    }
+    const response = await fetch(teamsApiUrl)
+    const data = await response.json()
+    const formattedTeams = data.teams.map(team => ({
+      id: team.id,
+      name: team.name,
+      teamImageURL: team.team_image_url,
+    }))
+    // Delay state update to ensure loader appears
+    setTimeout(() => {
+      this.setState({teamsData: formattedTeams, isLoading: false})
+    }, 0)
   }
+
+  renderLoader = () => (
+    <div data-testid="loader" className="loader-container">
+      <Loader type="Oval" color="#ffffff" height={50} width={50} />
+    </div>
+  )
 
   renderTeamsList = () => {
     const {teamsData} = this.state
     return (
       <ul className="teams-list">
         {teamsData.map(team => (
-          <TeamCard teamDetails={team} key={team.id} />
+          <TeamCard key={team.id} teamDetails={team} />
         ))}
       </ul>
     )
   }
-
-  renderLoader = () => (
-    <div data-testid="loader">
-      <Loader type="Oval" color="#ffffff" height={50} width={50} />
-    </div>
-  )
 
   render() {
     const {isLoading} = this.state
@@ -58,7 +57,7 @@ class Home extends Component {
               alt="ipl logo"
               className="ipl-logo"
             />
-            <h1 className="">IPL Dashboard</h1>
+            <h1 className="ipl-dashboard-heading">IPL Dashboard</h1>
           </div>
           {isLoading ? this.renderLoader() : this.renderTeamsList()}
         </div>
